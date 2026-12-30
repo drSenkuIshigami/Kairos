@@ -1,0 +1,21 @@
+{
+  "id": "kairos",
+  "name": "Kairos",
+  "version": "0.1.0",
+  "manifestVersion": 1,
+  "minSupVersion": "20.3.2",
+  "description": "Configure a planning window for Kairos in Metis.",
+  "author": "drSenkuIshigami",
+  "authorUrl": "https://github.com/drSenkuIshigami",
+  "hooks": [],
+  "permissions": [
+    "registerHeaderButton",
+    "showIndexHtmlAsView",
+    "persistDataSynced",
+    "loadSyncedData"
+  ],
+  "dataSharing": [],
+  "iFrame": true,
+  "isSkipMenuEntry": false,
+  "icon": "icon.svg"
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kairos</title>
+    <style>
+      :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+      body { margin: 0; color: CanvasText; background: Canvas; }
+      main { max-width: 32rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+      h1 { margin: 0 0 1.5rem; font-size: 1.65rem; }
+      form { display: grid; gap: .75rem; }
+      label { font-weight: 600; }
+      select, button { font: inherit; border-radius: .5rem; padding: .65rem 1rem; }
+      select { background: Canvas; color: CanvasText; border: 1px solid GrayText; }
+      button { background: #5740a7; color: white; border: 0; cursor: pointer; }
+      button:disabled { opacity: .6; cursor: default; }
+      #status { min-height: 1.5em; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Kairos</h1>
+      <form>
+        <label for="days">Planning window</label>
+        <select id="days" disabled>
+          <option value="2">2 days</option>
+          <option value="3">3 days</option>
+          <option value="4">4 days</option>
+          <option value="5">5 days</option>
+          <option value="6">6 days</option>
+          <option value="7" selected>7 days</option>
+        </select>
+        <button type="submit" disabled>Save</button>
+        <p id="status" role="status">Loading settings…</p>
+      </form>
+    </main>
+    <script type="module" src="/src/view.ts"></script>
+  </body>
+</html>
