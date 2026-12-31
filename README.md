@@ -73,7 +73,7 @@ const local = await advise(draft, {
 - The optional adapter supports an OpenAI-compatible server on port 1234 or Ollama on port 11434. Both accept a custom port on IPv4 loopback only. Use a trusted local service. Requests omit credentials and reject redirects. A supplied transport is used exclusively.
 - The model receives counts, duration totals, diagnostic codes and retrieved evidence. Task IDs, notes, project names and tags stay out of the request. Opt-in estimates can include up to three short titles. The input is capped at 3,000 UTF-8 bytes before chat formatting.
 - The model selects a relevant evidence ID and can suggest whole minutes for unestimated tasks. Kairos assembles the explanation from the actual plan, reviewed text and the selected card's caveat. It discards free-form model prose. Estimates are suggestions only.
-- The current Metis plugin bridge blocks private and loopback requests. The standalone adapter was tested with Qwen3.5-0.8B Q4_0 on llama.cpp. The installed plugin still has no network permission. Live plugin integration requires a supported host transport and a matching data-sharing declaration.
+- On supported Metis Windows builds, open **Settings → General → Local AI for Kairos** and enable a model. Use **Check local AI** in Kairos to test the connection on a sample plan. The dedicated host capability keeps the runtime and network access in Metis. Older builds use offline advice. The standalone adapter was tested with Qwen3.5-0.8B Q4_0 on llama.cpp.
 
 Run `npm run test:advisor` for the focused advisor tests. They use simulated responses and require no inference server.
 
@@ -85,4 +85,4 @@ Run `npm run test:advisor` for the focused advisor tests. They use simulated res
 4. Add the editable timetable, pinning and reminders.
 5. Preview changes and require explicit confirmation before updating tasks. Check for intervening edits and report partial writes.
 
-Review each milestone before starting the next. Milestones 1–3 are complete.
+Review each milestone before starting the next. Milestones 1–3 are complete. The Metis Windows connection is available for testing before milestone 4.

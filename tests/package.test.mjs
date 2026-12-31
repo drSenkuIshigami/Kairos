@@ -14,7 +14,11 @@ test('archive contains a self-contained iframe and the expected manifest', () =>
   const manifest = JSON.parse(text('manifest.json'));
   assert.equal(manifest.id, 'kairos');
   assert.equal(manifest.iFrame, true);
-  assert.deepEqual(manifest.dataSharing, []);
+  assert.ok(manifest.permissions.includes('kairosLocalAdvice'));
+  assert.deepEqual(manifest.dataSharing, [{
+    recipient: 'Metis local AI on this device', data: [], optionalData: ['taskSchedule', 'taskTitles'],
+  }]);
+  assert.equal(manifest.allowedHosts, undefined);
   assert.ok(!manifest.permissions.includes('http'));
   assert.doesNotMatch(text('index.html'), /<(script|link)\b[^>]*\b(src|href)\s*=/i);
   assert.match(text('index.html'), /<script\b/);

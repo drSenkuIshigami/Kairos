@@ -1,4 +1,11 @@
-export interface LocalModel {
+export interface MetisModel {
+  provider: 'metis';
+  complete: (input: { system: string; prompt: string }) => Promise<string>;
+}
+
+export type LocalModel = MetisModel | HttpModel;
+
+interface HttpModel {
   provider: 'openai' | 'ollama';
   model: string;
   port?: number;
@@ -8,6 +15,7 @@ export interface LocalModel {
 }
 
 export async function chat(config: LocalModel, system: string, prompt: string): Promise<string> {
+  if (config.provider === 'metis') return config.complete({ system, prompt });
   const ollama = config.provider === 'ollama';
   const port = config.port ?? (ollama ? 11434 : 1234);
   const timeout = config.timeoutMs ?? 30_000;

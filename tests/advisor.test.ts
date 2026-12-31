@@ -50,6 +50,18 @@ describe('local evidence', () => {
 });
 
 describe('local model', () => {
+  it('uses the Metis capability without a direct network request', async () => {
+    const complete = vi.fn(async () => '{"focus":1}');
+    const result = await advise(plan, { model: { provider: 'metis', complete } });
+    expect(result.source).toBe('local-model');
+    expect(complete).toHaveBeenCalledOnce();
+    expect(JSON.stringify(complete.mock.calls)).not.toContain('private-');
+    const blocked = await advise(plan, { model: {
+      provider: 'metis', complete: async () => { throw new Error('Disabled'); },
+    } });
+    expect(blocked).toEqual(await advise(plan));
+  });
+
   it('sends only compact diagnostics and verified evidence to the loopback endpoint', async () => {
     const request = vi.fn(async (_url: string, _init: RequestInit) =>
       reply({ focus: 3, summary: 'Unsupported model claim' }));

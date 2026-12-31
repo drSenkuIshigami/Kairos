@@ -1,7 +1,7 @@
 {
   "id": "kairos",
   "name": "Kairos",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "manifestVersion": 1,
   "minSupVersion": "20.3.2",
   "description": "Configure a planning window for Kairos in Metis.",
@@ -12,9 +12,19 @@
     "registerHeaderButton",
     "showIndexHtmlAsView",
     "persistDataSynced",
-    "loadSyncedData"
+    "loadSyncedData",
+    "kairosLocalAdvice"
   ],
-  "dataSharing": [],
+  "dataSharing": [
+    {
+      "recipient": "Metis local AI on this device",
+      "data": [],
+      "optionalData": [
+        "taskSchedule",
+        "taskTitles"
+      ]
+    }
+  ],
   "iFrame": true,
   "isSkipMenuEntry": false,
   "icon": "icon.svg"

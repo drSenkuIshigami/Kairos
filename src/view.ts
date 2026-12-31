@@ -1,10 +1,14 @@
 import type { PluginAPI as HostApi } from '@super-productivity/plugin-api';
 
-declare const PluginAPI: HostApi;
+import { advise } from './advisor';
+
+declare const PluginAPI: HostApi & {
+  kairosLocalAdvice?: (input: { system: string; prompt: string }) => Promise<string>;
+};
 
 const form = document.querySelector('form')!;
 const days = document.querySelector<HTMLSelectElement>('#days')!;
-const save = document.querySelector('button')!;
+const save = document.querySelector<HTMLButtonElement>('form button')!;
 const status = document.querySelector<HTMLElement>('#status')!;
 
 async function loadSettings(): Promise<void> {
@@ -42,6 +46,29 @@ form.addEventListener('submit', async (event) => {
     status.textContent = 'Could not save settings. Try again.';
   } finally {
     days.disabled = false;
+  }
+});
+
+const check = document.querySelector<HTMLButtonElement>('#check-ai')!;
+const feedback = document.querySelector<HTMLElement>('#ai-status')!;
+check.hidden = typeof PluginAPI.kairosLocalAdvice !== 'function';
+check.addEventListener('click', async () => {
+  check.disabled = true;
+  feedback.textContent = 'Checking local AI with a sample plan…';
+  try {
+    const result = await advise({
+      horizon: { start: 0, end: 172800000 },
+      blocks: [], blackout: [], context: [],
+      unscheduled: ['sample'],
+      diagnostics: [{ taskId: 'sample', code: 'OVER_CAPACITY' }],
+    }, {
+      model: { provider: 'metis', complete: input => PluginAPI.kairosLocalAdvice!(input) },
+    });
+    feedback.textContent = result.source === 'local-model'
+      ? 'Local AI is ready.'
+      : 'Offline advice is available. Check Local AI for Kairos under Metis Settings → General.';
+  } finally {
+    check.disabled = false;
   }
 });
 
