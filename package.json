@@ -6,13 +6,16 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "vite build && vite build --mode host && node scripts/pack.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs && npm run test:scheduler",
+    "test:scheduler": "vitest run tests/scheduler.test.ts"
   },
   "devDependencies": {
+    "@js-temporal/polyfill": "0.5.1",
     "@super-productivity/plugin-api": "1.0.1",
     "fflate": "0.8.4",
     "typescript": "6.0.3",
     "vite": "8.3.5",
-    "vite-plugin-singlefile": "2.3.4"
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "5.1.2"
   }
 }

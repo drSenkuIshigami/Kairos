@@ -23,6 +23,37 @@ Kairos saves only a versioned day count through the host's synchronized plugin s
 
 The build uses the published `@super-productivity/plugin-api` types. Metis exposes more fields than the published package. Check the installed host contract before adding scheduling or model access.
 
+## Deterministic scheduler
+
+Import `schedule` from `src/scheduler`. It returns a draft with timed anchors, proposed blocks, recovery intervals, unscheduled task IDs and diagnostics. It reads no clock, makes no network requests and never writes tasks. The installed view still edits the planning window. The interactive timetable comes in milestone 4.
+
+```ts
+import { schedule } from './src/scheduler';
+
+const draft = schedule({
+  tasks: await PluginAPI.getTasks(),
+  history: await PluginAPI.getArchivedTasks(),
+  startDay: '2027-01-11',
+  timeZone: 'Europe/Berlin',
+  days: 5,
+  projectIds: ['project-1'],
+  taskIds: ['extra-task'],
+  projectPolicies: { 'project-1': 'MUST_INCLUDE' },
+  tagOrder: ['urgent', 'focus'],
+  deepWorkIds: ['task-1'],
+});
+```
+
+- Supply the full flat task list so existing timed appointments can reserve time outside the selection. Omit both selection lists to plan all tasks. Selecting a parent includes its leaves. Completed and declined leaves are skipped. Broken hierarchies fail explicitly.
+- The horizon is 2–7 local calendar days, defaulting to seven. Pass `now` in Unix milliseconds to skip elapsed time. Repeating masks use local `HH:mm` and can cross midnight. Defaults are a blackout from 23:00 to 07:00 and a context window from 09:00 to 17:00.
+- A task override takes precedence over ranked tags and project rules. Unclassified tasks default to `EXCLUDE`. The allocator first reserves anchors, then places `MUST_INCLUDE` inside context, `EXCLUDE` outside it and `CAN_INCLUDE` in either. Each draft occupies one uninterrupted block within a day. The allocator uses the first feasible slot and does not backtrack.
+- Within each policy, the score adds numeric priority (0–3), the highest normalized tag rank (0–1), deadline urgency (0–4) and one point for an overdue scheduled day. Ties use earliest deadline then task ID. A parent deadline also constrains its children. Drafts that finish late receive a warning.
+- Estimates and tracked time are milliseconds. Realistic mode scales the estimate by the project's completed-leaf ratio of total actual to total estimated time, clamped to 0.5–3, then subtracts time already spent. Daily totals take precedence over aggregate time. Without supplied history, the task list supplies history. For both live and archived samples, pass both sets in `history` without duplicates.
+- Realistic mode reserves 25% of free context time, caps designated deep work at four hours per day and reserves 15 minutes after a proposed deep-work block of at least 90 minutes. These defaults are configurable. Optimistic mode uses raw remaining time and warns about cap overruns. Both modes protect blackouts and appointments.
+- An untimed task with no estimate stays unscheduled. A timed task with no estimate reserves 30 minutes and gets a diagnostic. Conflicting anchors stay in place for review.
+
+Run `npm run test:scheduler` for just the scheduler suite. The full `npm test` also checks the previously built package.
+
 ## Milestones
 
 1. Package the add-on and save the planning window.
@@ -31,4 +62,4 @@ The build uses the published `@super-productivity/plugin-api` types. Metis expos
 4. Add the editable timetable, pinning and reminders.
 5. Preview changes and require explicit confirmation before updating tasks. Check for intervening edits and report partial writes.
 
-Review each milestone before starting the next. The current build implements milestone 1.
+Review each milestone before starting the next. Milestones 1 and 2 are complete.
