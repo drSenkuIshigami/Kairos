@@ -1,6 +1,6 @@
 # Kairos for Metis
 
-Kairos is a standalone planning add-on for Metis. This first milestone packages the host entry point and a compact settings view. Choose a planning window from two to seven days. The default is seven days.
+Kairos is a standalone planning add-on for Metis. It builds an editable timetable from your tasks. Choose a planning window from two to seven days. The default is seven days.
 
 ## Build and install
 
@@ -19,13 +19,21 @@ The archive contains the manifest, host script, self-contained iframe and icon a
 
 ## Data and compatibility
 
-Kairos saves only a versioned day count through the host's synchronized plugin storage. The value can follow the user's sync settings. It requests no task access, network access or native execution. A failed read leaves editing disabled to protect existing settings.
+Kairos reads tasks, archived tasks, projects and tags. It saves only a versioned day count through the host's synchronized plugin storage. The value can follow the user's sync settings. Drafts and other controls live in memory and reset when the view closes. Kairos requests no direct HTTP, task write or native execution permissions. A failed initial read leaves editing disabled to protect existing settings.
 
 The build uses the published `@super-productivity/plugin-api` types. Metis exposes more fields than the published package. Check the installed host contract before adding scheduling or model access.
 
+## Using the timetable
+
+- Choose a start date, horizon and planning mode. Select projects and individual tasks. Use the task list to mark deep work and override project or tag scheduling rules. Drag tags to reorder them or use the arrow buttons.
+- Edit protected time and work hours under **Daily windows**. Fixed appointments remain visible even outside the selected projects. Drag draft blocks to another time or day. Resize from the bottom edge. Both operations pin the block and replan other tasks around it.
+- Select a block to enter a start time or duration directly. A pin can cross protected time or work-hour limits with a warning. Use **Unpin** to let the scheduler place it again. Fixed appointments can only be edited for draft reminders.
+- Choose a reminder at the start, 15 minutes early or at a custom time. Relative reminders follow the draft. Custom times stay fixed. The timetable does not set alarms or write tasks to Metis.
+- Offline advice appears automatically. **Ask local AI** is optional. To request an estimate, select a missing task under **Unscheduled** before asking. **Use in draft** changes only the current plan.
+
 ## Deterministic scheduler
 
-Import `schedule` from `src/scheduler`. It returns a draft with timed anchors, proposed blocks, recovery intervals, unscheduled task IDs and diagnostics. It reads no clock, makes no network requests and never writes tasks. The installed view still edits the planning window. The interactive timetable comes in milestone 4.
+Import `schedule` from `src/scheduler`. It returns a draft with timed anchors, proposed blocks, recovery intervals, unscheduled task IDs and diagnostics. It reads no clock, makes no network requests and never writes tasks. The timetable passes the planning date, current time and device time zone explicitly.
 
 ```ts
 import { schedule } from './src/scheduler';
@@ -73,7 +81,7 @@ const local = await advise(draft, {
 - The optional adapter supports an OpenAI-compatible server on port 1234 or Ollama on port 11434. Both accept a custom port on IPv4 loopback only. Use a trusted local service. Requests omit credentials and reject redirects. A supplied transport is used exclusively.
 - The model receives counts, duration totals, diagnostic codes and retrieved evidence. Task IDs, notes, project names and tags stay out of the request. Opt-in estimates can include up to three short titles. The input is capped at 3,000 UTF-8 bytes before chat formatting.
 - The model selects a relevant evidence ID and can suggest whole minutes for unestimated tasks. Kairos assembles the explanation from the actual plan, reviewed text and the selected card's caveat. It discards free-form model prose. Estimates are suggestions only.
-- On supported Metis Windows builds, open **Settings → General → Local AI for Kairos** and enable a model. Use **Check local AI** in Kairos to test the connection on a sample plan. The dedicated host capability keeps the runtime and network access in Metis. Older builds use offline advice. The standalone adapter was tested with Qwen3.5-0.8B Q4_0 on llama.cpp.
+- On supported Metis Windows builds, open **Settings → General → Local AI for Kairos** and enable a model. Use **Ask local AI** in Kairos when the plan has a diagnostic. The dedicated host capability keeps the runtime and network access in Metis. Older builds use offline advice. The standalone adapter was tested with Qwen3.5-0.8B Q4_0 on llama.cpp.
 
 Run `npm run test:advisor` for the focused advisor tests. They use simulated responses and require no inference server.
 
@@ -85,4 +93,4 @@ Run `npm run test:advisor` for the focused advisor tests. They use simulated res
 4. Add the editable timetable, pinning and reminders.
 5. Preview changes and require explicit confirmation before updating tasks. Check for intervening edits and report partial writes.
 
-Review each milestone before starting the next. Milestones 1–3 are complete. The Metis Windows connection is available for testing before milestone 4.
+Review each milestone before starting the next. Milestones 1–4 are complete. Task updates and the confirmation preview remain for milestone 5.

@@ -86,30 +86,44 @@ export function schedule(input: PlanInput): Plan {
     const { id, timeEstimate, timeSpent, dueWithTime } = task;
     if (!Number.isFinite(timeEstimate) || !Number.isFinite(timeSpent) ||
         timeEstimate < 0 || timeSpent < 0) throw new RangeError('Invalid task duration');
-    if (dueWithTime == null) {
+    const pin = selected && dueWithTime == null ? input.pinned?.get(id) : undefined;
+    if (dueWithTime == null && !pin) {
       if (selected) candidates.push(leaf);
       continue;
     }
-    if (!Number.isFinite(dueWithTime)) throw new RangeError('Invalid timed task');
     // A fixed appointment reserves its full slot, even if partly tracked.
-    const end = dueWithTime + (timeEstimate || 30 * MINUTE);
-    const block: Block = { taskId: id, kind: 'anchor', start: dueWithTime, end, score, policy };
+    const begin = pin?.start ?? dueWithTime!;
+    const end = pin?.end ?? begin + (timeEstimate || 30 * MINUTE);
+    if (!Number.isFinite(begin) || !Number.isFinite(end) || end <= begin) {
+      throw new RangeError('Invalid fixed interval');
+    }
+    const block: Block = { taskId: id, kind: pin ? 'draft' : 'anchor', start: begin, end, score, policy };
+    if (pin) {
+      block.pinned = true;
+      if (leaf.deep && end - begin >= rules.threshold && rules.recovery) {
+        block.recoveryUntil = end + rules.recovery;
+      }
+    }
     if (!overlaps(block, horizon)) continue;
-    if (!timeEstimate) report(id, 'UNESTIMATED_TASKS_FOUND');
+    if (!timeEstimate && !pin) report(id, 'UNESTIMATED_TASKS_FOUND');
     if (blackout.some(mask => overlaps(mask, block))) report(id, 'BLACKOUT_CONFLICT');
     if (selected && policy !== 'CAN_INCLUDE' &&
-        coveredMs(block, context) !== (policy === 'MUST_INCLUDE' ? end - dueWithTime : 0)) {
+        coveredMs(block, context) !== (policy === 'MUST_INCLUDE' ? end - begin : 0)) {
       report(id, 'CONTEXT_CONFLICT');
     }
     if (end > leaf.deadline) report(id, 'DEADLINE_AT_RISK');
     for (const other of blocks) {
-      if (overlaps(other, block)) report(id, 'ANCHOR_OVERLAP', other.taskId);
+      if (overlaps({ start: other.start, end: other.recoveryUntil ?? other.end },
+          { start: block.start, end: block.recoveryUntil ?? block.end })) {
+        report(id, 'ANCHOR_OVERLAP', other.taskId);
+      }
     }
     anchors.push({ leaf, block });
     blocks.push(block);
   }
 
-  const days = makeDays(boundaries, context, merge([...blackout, ...blocks]), start, rules.fraction);
+  const busy = blocks.map(block => ({ start: block.start, end: block.recoveryUntil ?? block.end }));
+  const days = makeDays(boundaries, context, merge([...blackout, ...busy]), start, rules.fraction);
   for (const day of days) {
     for (const { leaf, block } of anchors) {
       if (!leaf.deep) continue;

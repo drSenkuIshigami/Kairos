@@ -11,9 +11,9 @@ const explanations: Record<Code, string> = {
   DEADLINE_AT_RISK: 'A task may finish after its deadline. Review its timing and competing commitments.',
   DEEP_WORK_CAP_REACHED: 'The focus limit restricts this plan. Consider moving a block to another day.',
   UNESTIMATED_TASKS_FOUND: 'Some tasks lack estimates. Compare them with similar completed work before choosing a duration.',
-  ANCHOR_OVERLAP: 'Fixed appointments overlap. Check which appointment can move.',
-  BLACKOUT_CONFLICT: 'An appointment crosses protected time. Review the appointment and the protected window.',
-  CONTEXT_CONFLICT: 'An appointment falls outside its allowed hours. Review the time or the task policy.',
+  ANCHOR_OVERLAP: 'Scheduled blocks overlap. Check which block can move.',
+  BLACKOUT_CONFLICT: 'A block crosses protected time. Review the block and the protected window.',
+  CONTEXT_CONFLICT: 'A block falls outside its allowed hours. Review the time or the task policy.',
 };
 
 export interface Advice {

@@ -12,6 +12,7 @@ export interface PlanningTask extends Task {
   deadlineDay?: string | null;
   deadlineWithTime?: number | null;
   wontDoOn?: number;
+  remindAt?: number | null;
 }
 
 export interface Window {
@@ -45,6 +46,7 @@ export interface PlanInput {
   recoveryAfterMinutes?: number;
   recoveryMinutes?: number;
   history?: readonly PlanningTask[];
+  pinned?: ReadonlyMap<string, Interval>;
 }
 
 export interface Block extends Interval {
@@ -53,6 +55,8 @@ export interface Block extends Interval {
   policy: Policy;
   score: number;
   recoveryUntil?: number;
+  pinned?: boolean;
+  remindAt?: number | null;
 }
 
 export interface Diagnostic {

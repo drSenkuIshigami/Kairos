@@ -1,42 +1,80 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kairos</title>
-    <style>
-      :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
-      body { margin: 0; color: CanvasText; background: Canvas; }
-      main { max-width: 32rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
-      h1 { margin: 0 0 1.5rem; font-size: 1.65rem; }
-      form { display: grid; gap: .75rem; }
-      label { font-weight: 600; }
-      select, button { font: inherit; border-radius: .5rem; padding: .65rem 1rem; }
-      select { background: Canvas; color: CanvasText; border: 1px solid GrayText; }
-      button { background: #5740a7; color: white; border: 0; cursor: pointer; }
-      button:disabled { opacity: .6; cursor: default; }
-      #status { min-height: 1.5em; margin: 0; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Kairos</h1>
-      <form>
-        <label for="days">Planning window</label>
-        <select id="days" disabled>
-          <option value="2">2 days</option>
-          <option value="3">3 days</option>
-          <option value="4">4 days</option>
-          <option value="5">5 days</option>
-          <option value="6">6 days</option>
-          <option value="7" selected>7 days</option>
-        </select>
-        <button type="submit" disabled>Save</button>
-        <p id="status" role="status">Loading settings…</p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kairos</title>
+  <link rel="stylesheet" href="/src/view.css">
+</head>
+<body>
+  <header>
+    <h1>Kairos</h1>
+    <span id="range"></span>
+    <button type="button" id="refresh">Reload tasks</button>
+  </header>
+  <p id="status" role="status">Loading tasks…</p>
+  <main hidden>
+    <aside>
+      <form id="settings">
+        <h2>Planning window</h2>
+        <label>Start date <input type="date" id="start" required></label>
+        <label for="days">Days <output id="count">7</output></label>
+        <input type="range" min="2" max="7" value="7" id="days">
+        <label>Mode <select id="mode"><option value="realistic">Realistic</option><option value="optimistic">Optimistic</option></select></label>
+        <button type="submit" id="save">Save window</button>
+        <details open>
+          <summary>Projects</summary>
+          <div id="projects" class="list"></div>
+        </details>
+        <details>
+          <summary>Individual tasks</summary>
+          <input type="search" id="search" placeholder="Find a task" aria-label="Find a task">
+          <div id="tasks" class="list"></div>
+        </details>
+        <details>
+          <summary>Tag priority</summary>
+          <p>Highest first. Drag a tag or use the arrows.</p>
+          <div id="tags" class="list"></div>
+        </details>
+        <details>
+          <summary>Daily windows</summary>
+          <div id="windows"></div>
+        </details>
       </form>
-      <button type="button" id="check-ai" hidden>Check local AI</button>
-      <p id="ai-status" role="status"></p>
-    </main>
-    <script type="module" src="/src/view.ts"></script>
-  </body>
+      <button id="replan" type="button" class="primary">Replan</button>
+    </aside>
+    <section class="workspace">
+      <div class="legend">
+        <span class="key protected">Protected</span><span class="key context">Work hours</span>
+        <span class="key fixed">Fixed</span><span class="key draft">Draft</span>
+        <span class="key recovery">Recovery</span>
+      </div>
+      <div id="calendar" aria-label="Draft timetable" tabindex="0"></div>
+      <section id="editor" hidden>
+        <h2 id="task-name"></h2>
+        <form id="edit">
+          <label>Start <input id="when" type="datetime-local" required></label>
+          <label>Minutes <input id="duration" type="number" min="1" max="1500" required></label>
+          <label>Reminder <select id="reminder">
+            <option value="none">None</option><option value="start">At start</option>
+            <option value="early">15 min before</option><option value="custom">Custom</option>
+          </select></label>
+          <label id="custom-label" hidden>Remind at <input type="datetime-local" id="custom"></label>
+          <button type="submit" class="primary">Update draft</button>
+          <button id="unpin" type="button">Unpin</button>
+        </form>
+        <p id="warning" role="status"></p>
+      </section>
+      <section id="unplaced" hidden><h2>Unscheduled</h2><div id="pending"></div></section>
+      <section id="advisor">
+        <h2>Planning advice</h2>
+        <p id="summary" role="status"></p>
+        <div id="citations"></div>
+        <button id="ask" type="button" hidden>Ask local AI</button>
+        <div id="suggestions"></div>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="/src/view.ts"></script>
+</body>
 </html>

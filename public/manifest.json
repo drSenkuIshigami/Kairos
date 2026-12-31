@@ -1,10 +1,10 @@
 {
   "id": "kairos",
   "name": "Kairos",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "manifestVersion": 1,
   "minSupVersion": "20.3.2",
-  "description": "Configure a planning window for Kairos in Metis.",
+  "description": "Draft a timetable from selected Metis tasks, with optional local planning advice.",
   "author": "drSenkuIshigami",
   "authorUrl": "https://github.com/drSenkuIshigami",
   "hooks": [],
@@ -13,7 +13,11 @@
     "showIndexHtmlAsView",
     "persistDataSynced",
     "loadSyncedData",
-    "kairosLocalAdvice"
+    "kairosLocalAdvice",
+    "getTasks",
+    "getAllProjects",
+    "getAllTags",
+    "getArchivedTasks"
   ],
   "dataSharing": [
     {
