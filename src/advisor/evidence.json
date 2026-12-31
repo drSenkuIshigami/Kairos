@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "source": "Buehler, Griffin & Ross (1994)",
+    "topic": "Planning fallacy",
+    "url": "https://doi.org/10.1037/0022-3514.67.3.366",
+    "triggers": [
+      "UNESTIMATED_TASKS_FOUND",
+      "OVER_CAPACITY"
+    ],
+    "takeaway": "People often underestimated their own completion times. Looking back at comparable tasks helped in one experiment.",
+    "caveat": "The experiments do not establish a universal adjustment factor."
+  },
+  {
+    "id": 2,
+    "source": "Lovallo & Kahneman (2003)",
+    "topic": "Outside view",
+    "url": "https://store.hbr.org/product/delusions-of-success-how-optimism-undermines-executives-decisions/R0307D",
+    "triggers": [
+      "UNESTIMATED_TASKS_FOUND",
+      "DEADLINE_AT_RISK"
+    ],
+    "takeaway": "Forecasts can start with outcomes from similar past projects. Differences in the new project can then inform adjustments.",
+    "caveat": "This is management guidance based on project decisions, not a personal scheduling trial."
+  },
+  {
+    "id": 3,
+    "source": "Mark, Gudith & Klocke (2008)",
+    "topic": "Interrupted work",
+    "url": "https://doi.org/10.1145/1357054.1357072",
+    "triggers": [
+      "OVER_CAPACITY",
+      "ANCHOR_OVERLAP"
+    ],
+    "takeaway": "Interrupted participants worked faster in the experiment. They also reported more stress, effort and time pressure.",
+    "caveat": "The experiment does not establish a fixed buffer percentage."
+  },
+  {
+    "id": 4,
+    "source": "Kahneman & Tversky (1979)",
+    "topic": "Reference points",
+    "url": "https://doi.org/10.2307/1914185",
+    "triggers": [
+      "DEADLINE_AT_RISK",
+      "OVER_CAPACITY"
+    ],
+    "takeaway": "People often judge risky outcomes relative to a reference point. A change in framing can change the choice.",
+    "caveat": "The model concerns risky choices and does not prescribe a task ranking."
+  },
+  {
+    "id": 5,
+    "source": "Simon (1955)",
+    "topic": "Bounded rationality",
+    "url": "https://doi.org/10.2307/1884852",
+    "triggers": [
+      "OVER_CAPACITY",
+      "CONTEXT_CONFLICT"
+    ],
+    "takeaway": "People make choices with limited information and attention. A satisfactory option can be useful when exhaustive comparison is impractical.",
+    "caveat": "This is a theoretical model, not a comparison of scheduling algorithms."
+  },
+  {
+    "id": 6,
+    "source": "Keeney & Raiffa (1976)",
+    "topic": "Multiple objectives",
+    "url": "https://doi.org/10.1017/CBO9781139174084",
+    "triggers": [
+      "CONTEXT_CONFLICT",
+      "DEADLINE_AT_RISK"
+    ],
+    "takeaway": "Decision makers can compare alternatives across several objectives. Explicit preferences expose trade-offs between those objectives.",
+    "caveat": "The method depends on the decision maker's values and supplies no default weights."
+  },
+  {
+    "id": 7,
+    "source": "Schoemaker (1995)",
+    "topic": "Scenario planning",
+    "url": "https://sloanreview.mit.edu/article/scenario-planning-a-tool-for-strategic-thinking/",
+    "triggers": [
+      "DEADLINE_AT_RISK",
+      "OVER_CAPACITY"
+    ],
+    "takeaway": "Scenarios explore different plausible futures. Comparing them can reveal which assumptions matter for a decision.",
+    "caveat": "Strategic planning examples do not establish probabilities for personal tasks."
+  },
+  {
+    "id": 8,
+    "source": "Van Dongen et al. (2003)",
+    "topic": "Sleep restriction",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12683469/",
+    "triggers": [
+      "BLACKOUT_CONFLICT",
+      "DEEP_WORK_CAP_REACHED"
+    ],
+    "takeaway": "Repeated sleep restriction reduced performance on cognitive tests. Participants' sleepiness ratings did not fully reflect the accumulated changes.",
+    "caveat": "A controlled study of healthy adults cannot diagnose an individual from a calendar."
+  },
+  {
+    "id": 9,
+    "source": "Watson et al. (2015)",
+    "topic": "Sleep duration consensus",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26039963/",
+    "triggers": [
+      "BLACKOUT_CONFLICT",
+      "OVER_CAPACITY"
+    ],
+    "takeaway": "The consensus recommends at least seven hours of regular sleep for healthy adults. Individual sleep needs vary.",
+    "caveat": "General guidance cannot determine a person's sleep needs or whether a blackout represents sleep."
+  },
+  {
+    "id": 10,
+    "source": "Sonnentag & Fritz (2007)",
+    "topic": "Recovery experiences",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17638488/",
+    "triggers": [
+      "DEEP_WORK_CAP_REACHED",
+      "OVER_CAPACITY"
+    ],
+    "takeaway": "The researchers distinguished detachment, relaxation, mastery and control. These describe different ways people recover away from work.",
+    "caveat": "The questionnaire does not establish a particular break length."
+  },
+  {
+    "id": 11,
+    "source": "Bakker & Demerouti (2007)",
+    "topic": "Job demands and resources",
+    "url": "https://doi.org/10.1108/02683940710733115",
+    "triggers": [
+      "DEEP_WORK_CAP_REACHED",
+      "OVER_CAPACITY"
+    ],
+    "takeaway": "Work demands can contribute to strain. Resources such as autonomy and support can help people manage demands.",
+    "caveat": "This workplace framework cannot infer a person's capacity from available hours alone."
+  },
+  {
+    "id": 12,
+    "source": "Maslach & Leiter (2016)",
+    "topic": "Workload and burnout",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27265691/",
+    "triggers": [
+      "DEEP_WORK_CAP_REACHED",
+      "OVER_CAPACITY"
+    ],
+    "takeaway": "The review describes exhaustion, cynicism and reduced efficacy. It discusses workload and control among several workplace factors.",
+    "caveat": "A crowded schedule is insufficient to identify burnout."
+  },
+  {
+    "id": 13,
+    "source": "Stutzer & Frey (2008)",
+    "topic": "Commuting",
+    "url": "https://doi.org/10.1111/j.1467-9442.2008.00542.x",
+    "triggers": [
+      "CONTEXT_CONFLICT",
+      "OVER_CAPACITY"
+    ],
+    "takeaway": "People with longer commutes reported lower well-being in panel data. Travel time can affect how a work arrangement feels.",
+    "caveat": "The association does not establish an individual cost or a causal effect."
+  },
+  {
+    "id": 14,
+    "source": "Kahneman et al. (2004)",
+    "topic": "Day reconstruction",
+    "url": "https://doi.org/10.1126/science.1103572",
+    "triggers": [
+      "UNESTIMATED_TASKS_FOUND",
+      "CONTEXT_CONFLICT"
+    ],
+    "takeaway": "Participants reconstructed the previous day as a series of episodes. This allowed researchers to connect time use with reported experiences.",
+    "caveat": "Retrospective reports can miss details and do not directly predict duration."
+  },
+  {
+    "id": 15,
+    "source": "Kahneman & Deaton (2010)",
+    "topic": "Income and well-being",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20823223/",
+    "triggers": [
+      "CONTEXT_CONFLICT",
+      "OVER_CAPACITY"
+    ],
+    "takeaway": "The study distinguished life evaluation from emotional well-being. The two measures showed different associations with income.",
+    "caveat": "Later work challenged a universal plateau. These population data cannot rank personal tasks.",
+    "followUp": "https://pubmed.ncbi.nlm.nih.gov/36857342/"
+  },
+  {
+    "id": 16,
+    "source": "Deci & Ryan (2000)",
+    "topic": "Autonomy",
+    "url": "https://doi.org/10.1207/S15327965PLI1104_01",
+    "triggers": [
+      "CONTEXT_CONFLICT",
+      "BLACKOUT_CONFLICT"
+    ],
+    "takeaway": "Self-determination theory links motivation to autonomy, competence and relatedness. The reasons people pursue a goal matter alongside the goal itself.",
+    "caveat": "The theory does not prove that a specific interface improves motivation."
+  },
+  {
+    "id": 17,
+    "source": "Locke & Latham (2002)",
+    "topic": "Goal setting",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12237980/",
+    "triggers": [
+      "DEADLINE_AT_RISK",
+      "OVER_CAPACITY"
+    ],
+    "takeaway": "Specific goals can help direct effort. Feedback, commitment and task complexity affect outcomes.",
+    "caveat": "A deadline alone does not make a goal feasible."
+  },
+  {
+    "id": 18,
+    "source": "Gollwitzer (1999)",
+    "topic": "Implementation intentions",
+    "url": "https://doi.org/10.1037/0003-066X.54.7.493",
+    "triggers": [
+      "ANCHOR_OVERLAP",
+      "DEADLINE_AT_RISK"
+    ],
+    "takeaway": "An if-then plan links a situation to an intended action. It can help translate a goal into behavior.",
+    "caveat": "The review does not guarantee that a contingency plan will work in every context."
+  },
+  {
+    "id": 19,
+    "source": "Lally et al. (2010)",
+    "topic": "Habit formation",
+    "url": "https://doi.org/10.1002/ejsp.674",
+    "triggers": [
+      "OVER_CAPACITY",
+      "DEADLINE_AT_RISK"
+    ],
+    "takeaway": "The time needed for a behavior to become automatic varied widely. One missed opportunity had little impact in this study.",
+    "caveat": "The study examined repeated daily behaviors and cannot predict a particular person's progress."
+  },
+  {
+    "id": 20,
+    "source": "Kleppmann et al. (2019)",
+    "topic": "Local-first software",
+    "url": "https://doi.org/10.1145/3359591.3359737",
+    "triggers": [
+      "OFFLINE"
+    ],
+    "takeaway": "Local-first software prioritizes user control and offline access. The authors describe trade-offs in sharing and synchronizing data.",
+    "caveat": "These design principles do not certify an implementation's privacy or security."
+  }
+]

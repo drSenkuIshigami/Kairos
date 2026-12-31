@@ -6,7 +6,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "vite build && vite build --mode host && node scripts/pack.mjs",
-    "test": "node --test tests/*.test.mjs && npm run test:scheduler",
+    "test": "node --test tests/*.test.mjs && vitest run",
+    "test:advisor": "vitest run tests/advisor.test.ts",
     "test:scheduler": "vitest run tests/scheduler.test.ts"
   },
   "devDependencies": {

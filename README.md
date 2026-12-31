@@ -54,6 +54,29 @@ const draft = schedule({
 
 Run `npm run test:scheduler` for just the scheduler suite. The full `npm test` also checks the previously built package.
 
+## Local advisor
+
+The advisor is a standalone TypeScript module. It reads a draft without changing it. The [20 evidence cards](src/advisor/evidence.json) include source links, a takeaway and a limitation. Retrieval ranks cards by diagnostic match and returns up to three. The links cover empirical studies, reviews and design frameworks. These sources inform explanations, not the scheduler defaults.
+
+```ts
+import { advise } from './src/advisor';
+
+const offline = await advise(draft);
+const local = await advise(draft, {
+  model: { provider: 'openai', model: 'kairos-test', port: 1234 },
+  // Optional. Send only titles explicitly chosen for missing estimates.
+  estimateTitles: new Map([['task-1', 'Draft a short agenda']]),
+});
+```
+
+- The default is offline. No model call is needed for a draft without diagnostics. A refused request, timeout, malformed reply or invalid citation returns the offline explanation.
+- The optional adapter supports an OpenAI-compatible server on port 1234 or Ollama on port 11434. Both accept a custom port on IPv4 loopback only. Use a trusted local service. Requests omit credentials and reject redirects. A supplied transport is used exclusively.
+- The model receives counts, duration totals, diagnostic codes and retrieved evidence. Task IDs, notes, project names and tags stay out of the request. Opt-in estimates can include up to three short titles. The input is capped at 3,000 UTF-8 bytes before chat formatting.
+- The model selects a relevant evidence ID and can suggest whole minutes for unestimated tasks. Kairos assembles the explanation from the actual plan, reviewed text and the selected card's caveat. It discards free-form model prose. Estimates are suggestions only.
+- The current Metis plugin bridge blocks private and loopback requests. The standalone adapter was tested with Qwen3.5-0.8B Q4_0 on llama.cpp. The installed plugin still has no network permission. Live plugin integration requires a supported host transport and a matching data-sharing declaration.
+
+Run `npm run test:advisor` for the focused advisor tests. They use simulated responses and require no inference server.
+
 ## Milestones
 
 1. Package the add-on and save the planning window.
@@ -62,4 +85,4 @@ Run `npm run test:scheduler` for just the scheduler suite. The full `npm test` a
 4. Add the editable timetable, pinning and reminders.
 5. Preview changes and require explicit confirmation before updating tasks. Check for intervening edits and report partial writes.
 
-Review each milestone before starting the next. Milestones 1 and 2 are complete.
+Review each milestone before starting the next. Milestones 1–3 are complete.
