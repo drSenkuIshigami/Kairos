@@ -1,5 +1,6 @@
 import type { PluginAPI as HostApi } from '@super-productivity/plugin-api';
 import { advise, type Advice } from './advisor';
+import { openReview } from './review';
 import { byId, defaultChoices, planInput, renderControls, type Choices } from './controls';
 import { localTime, pinnedInterval, reminderAt, toInstant, type Reminder } from './draft';
 import { element, renderGrid } from './grid';
@@ -127,6 +128,8 @@ function pin(block: Block, interval: Interval) {
 }
 
 function replan() {
+  const review = byId<HTMLButtonElement>('review-button');
+  review.disabled = true;
   const draftTasks = tasks.map(t => estimates.has(t.id) ? { ...t, timeEstimate: estimates.get(t.id)! } : t);
   try {
     input = { ...planInput(draftTasks, history, choices, zone, Date.now()), pinned: pins };
@@ -139,6 +142,7 @@ function replan() {
     return;
   }
   status.textContent = '';
+  review.disabled = false;
   byId('range').textContent = input.startDay + ' · ' + input.days + ' days · ' + zone;
   renderGrid(byId('calendar'), input, plan, {
     title, select, edit: pin, warn: message => { status.textContent = message; },
@@ -191,6 +195,7 @@ byId('unpin').onclick = () => {
 };
 ask.onclick = () => void explain(true);
 byId('replan').onclick = replan;
+byId('review-button').onclick = () => openReview(plan, tasks, zone);
 days.oninput = () => { byId('count').textContent = days.value; };
 days.onchange = start.onchange = byId('mode').onchange = replan;
 byId('settings').onsubmit = async event => {
@@ -209,6 +214,7 @@ byId('settings').onsubmit = async event => {
 async function load() {
   const refresh = byId<HTMLButtonElement>('refresh');
   refresh.disabled = true;
+  byId<HTMLButtonElement>('review-button').disabled = true;
   status.textContent = 'Loading tasks…';
   try {
     const [raw, current, projects, tags, archived] = await Promise.all([

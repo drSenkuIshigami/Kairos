@@ -81,6 +81,15 @@ details p { color: var(--muted); font-size: .86rem; margin: .4rem 0; }
 .result { justify-content: space-between; flex-wrap: wrap; }
 .result span, #task-name { overflow-wrap: anywhere; }
 #citations a { color: light-dark(#50369b, #c4b3fe); }
+dialog { color: inherit; background: Canvas; border: 1px solid var(--line); border-radius: .8rem; width: min(38rem, 94vw); padding: 1.2rem; }
+dialog::backdrop { background: #10101c80; }
+#changes { max-height: 52vh; overflow-y: auto; margin: 1rem 0; }
+.change { border-top: 1px solid var(--line); padding: .8rem 0; overflow-wrap: anywhere; }
+.change label { font-weight: 600; display: flex; gap: .5rem; align-items: center; }
+.change p { margin: .25rem 0 0 1.8rem; }
+.warning { color: var(--warning); }
+footer { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
+#selected-count { flex: 1; }
 @media (max-width: 720px) {
   main { grid-template-columns: minmax(0, 1fr); }
   aside { border-right: 0; padding-right: 0; }

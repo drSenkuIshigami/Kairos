@@ -11,6 +11,7 @@
     <h1>Kairos</h1>
     <span id="range"></span>
     <button type="button" id="refresh">Reload tasks</button>
+    <button type="button" id="review-button" class="primary" disabled>Review changes</button>
   </header>
   <p id="status" role="status">Loading tasks…</p>
   <main hidden>
@@ -75,6 +76,15 @@
       </section>
     </section>
   </main>
+  <dialog id="review" aria-labelledby="review-title">
+    <h2 id="review-title">Review changes</h2>
+    <p>Times use your device’s time zone. An estimate includes time already tracked.</p>
+    <div id="changes"></div>
+    <footer>
+      <span id="selected-count" role="status"></span>
+      <form method="dialog"><button>Cancel</button></form>
+    </footer>
+  </dialog>
   <script type="module" src="/src/view.ts"></script>
 </body>
 </html>
