@@ -158,7 +158,8 @@ export function renderGrid(host: HTMLElement, input: PlanInput, plan: Plan,
       button.title = `${title} · ${time}–${end} · ${state}${reminder}`;
       button.setAttribute('aria-label', button.title);
       button.append(element('strong', title), element('span', `${time}–${end} · ${state}${reminder}`));
-      button.onclick = () => actions.select(block);
+      // Pointer capture retargets a tap to the block. Keyboard activation bubbles here too.
+      node.onclick = () => actions.select(block);
       node.append(button);
       if (!fixed) {
         node.append(element('div', '', 'resize'));
