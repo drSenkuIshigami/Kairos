@@ -18,7 +18,7 @@ test('archive contains a self-contained iframe and the expected manifest', () =>
   for (const name of ['getTasks', 'getAllProjects', 'getAllTags', 'getArchivedTasks']) {
     assert.ok(manifest.permissions.includes(name));
   }
-  assert.ok(!manifest.permissions.includes('updateTask'));
+  assert.ok(manifest.permissions.includes('updateTask'));
   assert.deepEqual(manifest.dataSharing, [{
     recipient: 'Metis local AI on this device', data: [], optionalData: ['taskSchedule', 'taskTitles'],
   }]);

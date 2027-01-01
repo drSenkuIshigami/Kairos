@@ -6,6 +6,7 @@ export type Mode = 'realistic' | 'optimistic';
 
 // The published plugin type predates these optional Metis fields.
 export interface PlanningTask extends Task {
+  modified?: number;
   priority?: 1 | 2 | 3 | 'low' | 'medium' | 'high' | null;
   dueDay?: string | null;
   dueWithTime?: number | null;

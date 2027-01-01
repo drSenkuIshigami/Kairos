@@ -19,7 +19,7 @@ The archive contains the manifest, host script, self-contained iframe and icon a
 
 ## Data and compatibility
 
-Kairos reads tasks, archived tasks, projects and tags. It saves only a versioned day count through the host's synchronized plugin storage. The value can follow the user's sync settings. Drafts and other controls live in memory and reset when the view closes. Kairos requests no direct HTTP, task write or native execution permissions. A failed initial read leaves editing disabled to protect existing settings.
+Kairos reads tasks, archived tasks, projects and tags. It saves only a versioned day count through the host's synchronized plugin storage. The value can follow the user's sync settings. Drafts and other controls live in memory and reset when the view closes. Kairos requests task updates for confirmed changes. It has no direct HTTP or native execution permissions. A failed initial read leaves editing disabled to protect existing settings.
 
 The build uses the published `@super-productivity/plugin-api` types. Metis exposes more fields than the published package. Check the installed host contract before adding scheduling or model access.
 
@@ -28,8 +28,14 @@ The build uses the published `@super-productivity/plugin-api` types. Metis expos
 - Choose a start date, horizon and planning mode. Select projects and individual tasks. Use the task list to mark deep work and override project or tag scheduling rules. Drag tags to reorder them or use the arrow buttons.
 - Edit protected time and work hours under **Daily windows**. Fixed appointments remain visible even outside the selected projects. Drag draft blocks to another time or day. Resize from the bottom edge. Both operations pin the block and replan other tasks around it.
 - Select a block to enter a start time or duration directly. A pin can cross protected time or work-hour limits with a warning. Use **Unpin** to let the scheduler place it again. Fixed appointments can only be edited for draft reminders.
-- Choose a reminder at the start, 15 minutes early or at a custom time. Relative reminders follow the draft. Custom times stay fixed. The timetable does not set alarms or write tasks to Metis.
+- Choose a reminder at the start, 15 minutes early or at a custom time. Relative reminders follow the draft. Custom times stay fixed. The timetable keeps reminder changes in the draft until confirmation.
 - Offline advice appears automatically. **Ask local AI** is optional. To request an estimate, select a missing task under **Unscheduled** before asking. **Use in draft** changes only the current plan.
+
+## Applying a draft
+
+Open **Review changes** to see each task's current and proposed schedule, estimate and reminder. Exclude any rows you want to keep unchanged. Changes with warnings start unchecked. Expired times are blocked. **Cancel** closes the preview without writing anything.
+
+**Confirm & Apply** checks each selected task against its original state, writes only changed scheduling fields and verifies the result. Timed starts replace all-day dates. A resized task's total estimate includes time already tracked. Kairos skips conflicts and shows the result for each task. The operation is sequential, so earlier successes remain if a later update fails. **Retry failed** checks only failed rows, including whether a previous write already succeeded. Close the review to reload tasks.
 
 ## Deterministic scheduler
 
@@ -93,4 +99,4 @@ Run `npm run test:advisor` for the focused advisor tests. They use simulated res
 4. Add the editable timetable, pinning and reminders.
 5. Preview changes and require explicit confirmation before updating tasks. Check for intervening edits and report partial writes.
 
-Review each milestone before starting the next. Milestones 1–4 are complete. Task updates and the confirmation preview remain for milestone 5.
+Review each milestone before starting the next. Milestones 1–5 are implemented. Verify the final package in Metis with sample tasks before using it with live data.

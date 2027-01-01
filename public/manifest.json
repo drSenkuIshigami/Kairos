@@ -1,7 +1,7 @@
 {
   "id": "kairos",
   "name": "Kairos",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "manifestVersion": 1,
   "minSupVersion": "20.3.2",
   "description": "Draft a timetable from selected Metis tasks, with optional local planning advice.",
@@ -15,6 +15,7 @@
     "loadSyncedData",
     "kairosLocalAdvice",
     "getTasks",
+    "updateTask",
     "getAllProjects",
     "getAllTags",
     "getArchivedTasks"

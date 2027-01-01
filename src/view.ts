@@ -195,7 +195,7 @@ byId('unpin').onclick = () => {
 };
 ask.onclick = () => void explain(true);
 byId('replan').onclick = replan;
-byId('review-button').onclick = () => openReview(plan, tasks, zone);
+byId('review-button').onclick = () => openReview(plan, tasks, zone, PluginAPI, () => void load());
 days.oninput = () => { byId('count').textContent = days.value; };
 days.onchange = start.onchange = byId('mode').onchange = replan;
 byId('settings').onsubmit = async event => {
