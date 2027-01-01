@@ -1,8 +1,23 @@
-# Kairos for Metis
+# Kairos for Metis and Super Productivity
 
-Kairos is a standalone planning add-on for Metis. It builds an editable timetable from your tasks. Choose a planning window from two to seven days. The default is seven days.
+Turn your task list into a two- to seven-day timetable. Kairos works around fixed appointments and protected hours. You can move a block, review the proposed changes and decide which tasks to update.
 
-## Build and install
+[Website](https://drsenkuishigami.github.io/Kairos/) · [Download v0.4.0](https://github.com/drSenkuIshigami/Kairos/releases/download/v0.4.0/plugin.zip) · [SHA-256](https://github.com/drSenkuIshigami/Kairos/releases/download/v0.4.0/plugin.zip.sha256) · [Research and limitations](docs/references.md)
+
+![Kairos planning a five-day sample project in Metis](docs/timetable.png)
+
+## Install
+
+1. Download [plugin.zip](https://github.com/drSenkuIshigami/Kairos/releases/download/v0.4.0/plugin.zip) and keep it zipped.
+2. Open **Settings → Plugins → Community → Install from file** in Metis or Super Productivity 20.3.2 or later. Select the ZIP and review the permission prompt.
+3. Enable **Kairos** and open it from the menu or header. Install the ZIP separately on each device.
+4. Start with a sample project. Choose a planning window and work hours, then select **Review changes**. Use **Cancel** to leave all tasks unchanged.
+
+The package was tested in Metis on Windows. Super Productivity and mobile compatibility still need device testing. The optional local AI connection requires a Metis Windows build with **Local AI for Kairos**. Offline planning works without a model.
+
+For an update, install the newer ZIP with the same plugin ID. See [plugin installation and permissions](https://super-productivity.com/docs/how-to/manage-plugins/).
+
+## Build from source
 
 Use Node.js 24 and npm. Run these commands in the repository root.
 
@@ -13,7 +28,7 @@ npm run build
 npm test
 ```
 
-The build produces `plugin.zip` and `plugin.zip.sha256`. Install the ZIP from **Settings → Plugins** in Metis. Enable Kairos and open it from the header or plugin menu. Select a different window, save and reopen the view to check persistence.
+The build produces `plugin.zip` and `plugin.zip.sha256`. Verify the ZIP with `Get-FileHash .\plugin.zip -Algorithm SHA256` in PowerShell and compare the result with the checksum. The release includes [third-party notices](THIRD-PARTY-NOTICES.txt).
 
 The archive contains the manifest, host script, self-contained iframe and icon at its root. The tests inspect the built package and exercise the header button with a simulated host.
 
@@ -21,7 +36,7 @@ The archive contains the manifest, host script, self-contained iframe and icon a
 
 Kairos reads tasks, archived tasks, projects and tags. It saves only a versioned day count through the host's synchronized plugin storage. The value can follow the user's sync settings. Drafts and other controls live in memory and reset when the view closes. Kairos requests task updates for confirmed changes. It has no direct HTTP or native execution permissions. A failed initial read leaves editing disabled to protect existing settings.
 
-The build uses the published `@super-productivity/plugin-api` types. Metis exposes more fields than the published package. Check the installed host contract before adding scheduling or model access.
+The host supplies tasks, projects and tags. The add-on uses optional Metis fields for priorities and deadlines when present. The local model receives a compact summary and evidence cards. It receives task titles only when you explicitly request estimates for them.
 
 ## Using the timetable
 
@@ -36,6 +51,8 @@ The build uses the published `@super-productivity/plugin-api` types. Metis expos
 Open **Review changes** to see each task's current and proposed schedule, estimate and reminder. Exclude any rows you want to keep unchanged. Changes with warnings start unchecked. Expired times are blocked. **Cancel** closes the preview without writing anything.
 
 **Confirm & Apply** checks each selected task against its original state, writes only changed scheduling fields and verifies the result. Timed starts replace all-day dates. A resized task's total estimate includes time already tracked. Kairos skips conflicts and shows the result for each task. The operation is sequential, so earlier successes remain if a later update fails. **Retry failed** checks only failed rows, including whether a previous write already succeeded. Close the review to reload tasks.
+
+![Reviewing selected changes before applying them](docs/review.png)
 
 ## Deterministic scheduler
 
@@ -90,6 +107,10 @@ const local = await advise(draft, {
 - On supported Metis Windows builds, open **Settings → General → Local AI for Kairos** and enable a model. Use **Ask local AI** in Kairos when the plan has a diagnostic. The dedicated host capability keeps the runtime and network access in Metis. Older builds use offline advice. The standalone adapter was tested with Qwen3.5-0.8B Q4_0 on llama.cpp.
 
 Run `npm run test:advisor` for the focused advisor tests. They use simulated responses and require no inference server.
+
+## Research and development
+
+The [reference guide](docs/references.md) links each evidence card to its source and describes the limits of the research. The [Super Productivity plugin guide](https://github.com/super-productivity/super-productivity/blob/master/docs/plugin-development.md) documents the packaging and installation conventions.
 
 ## Milestones
 

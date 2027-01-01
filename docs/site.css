@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+html { color-scheme: dark; scroll-behavior: smooth; }
+body { margin: 0; background: radial-gradient(ellipse at 90% 0, #442266, transparent 44rem), #170f29; color: #eee7fc; font: 1.1rem/1.65 Lato, sans-serif; }
+header, main, footer { max-width: 1150px; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem); }
+header, footer, nav, .actions, .brand { display: flex; gap: 1.35rem; align-items: center; flex-wrap: wrap; }
+header { justify-content: space-between; }
+a { color: #69f4ef; }
+a:hover { color: #fff; }
+a:focus-visible { outline: 3px solid #ff9be6; outline-offset: 4px; }
+header a { text-decoration: none; color: #f4edff; font-weight: 700; }
+.brand { gap: .6rem; font: 700 1.6rem "Chakra Petch", sans-serif; }
+.hero { padding: 2rem 0 2.5rem; }
+.subtitle { color: #ff9be6; font-weight: 700; margin-bottom: .8rem; }
+h1,h2,h3 { font-family: "Chakra Petch", sans-serif; font-weight: 700; color: #fff; line-height: 1.1; }
+h1 { font-size: clamp(2.7rem, 6.5vw, 5.2rem); max-width: 16ch; letter-spacing: -.04em; margin-bottom: 1.2rem; }
+h1 span { color: #68f7ef; text-shadow: 0 0 28px #38d7f346; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 1.2rem; }
+h3 { font-size: 1.3rem; color: #fface9; }
+p,ol { max-width: 75ch; }
+.lead { color: #e2d9f5; max-width: 60ch; font-size: 1.25rem; }
+.actions { margin-top: 1.6rem; gap: .9rem; }
+.actions .btn { border-radius: 6px; padding: .75rem 1.25rem; border: 1px solid; text-align: center; font-weight: 700; }
+.actions .btn-primary { color: #210e30; background: #ff8bdf; border-color: #ff8bdf; }
+.actions .btn-outline-info { color: #70f9f7; border-color: #70f9f7; background: transparent; }
+.actions .btn:hover { color: #210e30; background: #fff; }
+figure { margin: 0; }
+.preview img, .split img { display: block; width: 100%; height: auto; border-radius: .75rem; border: 1px solid #9175bd; box-shadow: 0 8px 30px #0004; }
+figcaption { color: #d2c8e6; margin-top: .6rem; font-size: .95rem; }
+section:not(.hero) { margin-top: 4rem; }
+.steps, .split { display: grid; gap: 1.4rem; }
+.steps { grid-template-columns: repeat(3, 1fr); }
+.steps article { padding-top: 1.25rem; border-top: 2px solid #765ca1; }
+.split { grid-template-columns: 1fr minmax(250px, 38%); align-items: center; gap: 3rem; }
+#install { background: #25193e; border: 1px solid #554077; border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); }
+li { margin-bottom: .65rem; }
+footer { border-top: 1px solid #554077; font-size: 1rem; }
+@media (max-width: 760px) {
+  .steps, .split { grid-template-columns: 1fr; gap: 1rem; }
+  nav { gap: .65rem 1rem; }
+  .actions .btn { width: 100%; }
+  .hero { padding-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

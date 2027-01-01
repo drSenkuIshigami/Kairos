@@ -67,8 +67,9 @@ details p { color: var(--muted); font-size: .86rem; margin: .4rem 0; }
 .mask { position: absolute; left: 0; width: 100%; pointer-events: none; }
 .block { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: stretch; border-left: 3px solid #805bce; border-radius: .35rem; overflow: hidden; touch-action: none; user-select: none; }
 .block.fixed { border-left-color: #008c88; }
-.block button { text-align: left; height: 100%; border: 0; padding: .2rem .35rem; background: transparent; font-size: .86rem; overflow: hidden; cursor: grab; }
+.block button { display: block; text-align: left; height: 100%; border: 0; padding: .2rem .35rem; background: transparent; font-size: .86rem; overflow: hidden; cursor: grab; }
 .block.fixed button { cursor: default; }
+.block span { display: block; white-space: nowrap; font-size: .8rem; }
 .block strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .block .resize { cursor: ns-resize; height: 9px; flex-shrink: 0; text-align: center; background: var(--line); }
 .block.active { outline: 2px solid var(--accent); z-index: 3; }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kairos · A timetable for Metis and Super Productivity</title>
+  <meta name="description" content="Plan two to seven days around appointments and protected time. Review your changes before updating tasks in Metis or Super Productivity.">
+  <link rel="canonical" href="https://drsenkuishigami.github.io/Kairos/">
+  <link rel="icon" href="icon.svg">
+  <meta property="og:title" content="Kairos · A timetable for Metis and Super Productivity">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://drsenkuishigami.github.io/Kairos/timetable.png">
+  <meta property="og:description" content="Build a draft around fixed appointments, then choose which task changes to apply.">
+  <link rel="stylesheet" href="vapor.min.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img width="40" height="40" src="icon.svg" alt="">Kairos</a>
+    <nav aria-label="Main navigation">
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/drSenkuIshigami/Kairos">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="subtitle">A planning add-on for Metis and Super Productivity</p>
+      <h1>Make time for <span>the work that fits.</span></h1>
+      <p class="lead">Turn your tasks into a two- to seven-day timetable. Keep appointments fixed, protect time for breaks and choose which changes reach your task list.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/drSenkuIshigami/Kairos/releases/download/v0.4.0/plugin.zip">Download Kairos v0.4.0</a>
+        <a class="btn btn-outline-info" href="#install">Installation guide</a>
+      </div>
+    </section>
+    <figure class="preview">
+      <a href="timetable.png"><img src="timetable.png" width="1288" height="946" alt="Five-day Kairos timetable with teal appointments, purple draft tasks and a project selector."></a>
+      <figcaption>Five days of sample tasks in Metis. Select the image for a larger view.</figcaption>
+    </figure>
+    <section id="how">
+      <h2>How to plan with Kairos</h2>
+      <div class="steps">
+        <article><h3>Choose the work</h3><p>Select projects and individual tasks. Rank tags, set work hours and protect time you want to keep free.</p></article>
+        <article><h3>Adjust the draft</h3><p>Drag a block to another day or resize it. Kairos pins your edit and schedules the remaining tasks around it. Select a block to set a reminder.</p></article>
+        <article><h3>Compare modes</h3><p>Realistic mode uses past estimates and leaves room for interruptions and recovery. Optimistic mode uses the remaining estimate without those buffers.</p></article>
+      </div>
+    </section>
+    <section class="split">
+      <div>
+        <h2>Review before applying</h2>
+        <p>See the old and new times, estimates and reminders. Uncheck any task you want to leave alone. Kairos checks for intervening edits before each update.</p>
+        <p><strong>Confirm &amp; Apply</strong> writes the selected changes. If an update fails, you can retry just the failed rows. Closing Kairos discards unapplied edits.</p>
+      </div>
+      <a href="review.png"><img loading="lazy" src="review.png" width="532" height="644" alt="Review dialog with individual checkboxes, proposed times, Cancel and Confirm and Apply."></a>
+    </section>
+    <section id="install">
+      <h2>Install Kairos</h2>
+      <p>Use Metis or Super Productivity 20.3.2 or later. The package was tested in Metis on Windows. Other hosts and mobile devices still need verification.</p>
+      <ol>
+        <li>Download <a href="https://github.com/drSenkuIshigami/Kairos/releases/download/v0.4.0/plugin.zip">plugin.zip</a> and keep it zipped.</li>
+        <li>Open <strong>Settings → Plugins → Community → Install from file</strong> and choose the ZIP.</li>
+        <li>Review the permissions, enable Kairos and open it from the menu or header.</li>
+      </ol>
+      <p>Install the add-on separately on each device. <a href="https://github.com/drSenkuIshigami/Kairos/releases/download/v0.4.0/plugin.zip.sha256">SHA-256 checksum</a> · <a href="https://github.com/drSenkuIshigami/Kairos/releases/tag/v0.4.0">Release notes</a></p>
+    </section>
+    <section id="privacy">
+      <h2>Local planning and advice</h2>
+      <p>The scheduler works offline. Kairos reads tasks, projects, tags and archived work. Only the planning window is saved in the host’s synced plugin storage. Task changes require your confirmation.</p>
+      <p>On supported Metis Windows builds, enable <strong>Local AI for Kairos</strong> under Settings → General. The optional advisor uses a local model to pick relevant evidence or suggest durations. Only titles you select for estimates are included with the schedule summary. The model cannot apply changes.</p>
+      <p><a href="https://github.com/drSenkuIshigami/Kairos/blob/main/docs/references.md">Research and limitations</a> · <a href="https://github.com/drSenkuIshigami/Kairos#readme">Full guide</a></p>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/drSenkuIshigami">drSenkuIshigami</a>
+    <a href="https://drsenkuishigami.github.io/Metis/">Metis</a>
+    <a href="https://github.com/drSenkuIshigami/Kairos/issues">Report an issue</a>
+    <a href="THIRD-PARTY-LICENSES.txt">Theme licenses</a>
+  </footer>
+</body>
+</html>
