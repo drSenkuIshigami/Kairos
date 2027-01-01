@@ -2,6 +2,7 @@ import { byId } from './controls';
 import { element } from './grid';
 import { describeChange, preview, type Change } from './changes';
 import { applyChange, type Outcome, type TaskHost } from './apply';
+import type { CalendarSystem } from './preferences';
 import type { Plan, PlanningTask } from './scheduler';
 
 const dialog = byId<HTMLDialogElement>('review');
@@ -17,7 +18,7 @@ const messages: Record<Outcome, string> = {
 };
 
 export function openReview(
-  plan: Plan, tasks: PlanningTask[], zone: string, host: TaskHost, refresh: () => void,
+  plan: Plan, tasks: PlanningTask[], zone: string, system: CalendarSystem, host: TaskHost, refresh: () => void,
 ): void {
   const changes = preview(plan, tasks, Date.now());
   const selected = new Set<Change>();
@@ -47,7 +48,7 @@ export function openReview(
     };
     label.prepend(box);
     row.append(label);
-    for (const line of describeChange(change, zone)) row.append(element('p', line));
+    for (const line of describeChange(change, zone, system)) row.append(element('p', line));
     if (change.warnings.length) row.append(element('p', change.warnings.join(' · '), 'warning'));
     if (change.blocked) row.append(element('p', change.blocked, 'warning'));
     rows.set(change, row);

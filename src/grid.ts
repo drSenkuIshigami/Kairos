@@ -1,5 +1,6 @@
 import { calendar } from './scheduler/calendar';
 import { MINUTE, overlaps, type Block, type Interval, type Plan, type PlanInput } from './scheduler/model';
+import type { CalendarSystem } from './preferences';
 import { localTime, previewWarnings } from './draft';
 
 const hour = 60 * MINUTE;
@@ -84,13 +85,13 @@ function drag(
 }
 
 export function renderGrid(host: HTMLElement, input: PlanInput, plan: Plan,
-                           actions: GridActions, selected?: string): void {
+                           actions: GridActions, system: CalendarSystem, selected?: string): void {
   const { boundaries } = calendar(input);
   const days = boundaries.slice(1).map((end, i) => ({ start: boundaries[i], end }));
   const grid = element('div', '', 'grid');
   grid.style.setProperty('--days', String(days.length));
   const headings = new Intl.DateTimeFormat(undefined, {
-    timeZone: input.timeZone, weekday: 'short', month: 'short', day: 'numeric',
+    calendar: system, timeZone: input.timeZone, weekday: 'short', month: 'short', day: 'numeric',
   });
   grid.append(element('div', '', 'day-title'));
   for (const day of days) grid.append(element('div', headings.format(day.start), 'day-title'));

@@ -27,10 +27,10 @@ export function defaultChoices(projects: Project[], tags: Tag[]): Choices {
 }
 
 export function planInput(tasks: PlanningTask[], history: PlanningTask[], choices: Choices,
-                          timeZone: string, now: number): PlanInput {
+                          timeZone: string, now: number, startDay: string): PlanInput {
   return {
     ...choices, tasks, history, timeZone, now,
-    startDay: byId<HTMLInputElement>('start').value,
+    startDay,
     days: Number(byId<HTMLInputElement>('days').value),
     mode: byId<HTMLSelectElement>('mode').value as PlanInput['mode'],
     projectIds: [...choices.projectIds], taskIds: [...choices.taskIds],

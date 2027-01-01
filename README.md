@@ -34,13 +34,14 @@ The archive contains the manifest, host script, self-contained iframe and icon a
 
 ## Data and compatibility
 
-Kairos reads tasks, archived tasks, projects and tags. It saves only a versioned day count through the host's synchronized plugin storage. The value can follow the user's sync settings. Drafts and other controls live in memory and reset when the view closes. Kairos requests task updates for confirmed changes. It has no direct HTTP or native execution permissions. A failed initial read leaves editing disabled to protect existing settings.
+Kairos reads tasks, archived tasks, projects and tags. It saves the day count, calendar and first weekday through the host's synchronized plugin storage. These preferences can follow the user's sync settings. Drafts and other controls live in memory and reset when the view closes. Kairos requests task updates for confirmed changes. It has no direct HTTP or native execution permissions. A failed initial read leaves editing disabled to protect existing settings.
 
 The host supplies tasks, projects and tags. The add-on uses optional Metis fields for priorities and deadlines when present. The local model receives a compact summary and evidence cards. It receives task titles only when you explicitly request estimates for them.
 
 ## Using the timetable
 
 - Choose a start date, horizon and planning mode. Select projects and individual tasks. Use the task list to mark deep work and override project or tag scheduling rules. Drag tags to reorder them or use the arrow buttons.
+- Choose Gregorian or Persian (Jalali) dates and a first weekday under **Planning window**, then select **Save settings**. A seven-day plan opens on the first day of the current week. Shorter plans start today. You can choose another start date for either. Enter Persian dates as YYYY/MM/DD and add HH:mm for timed entries. Kairos converts dates to ISO for scheduling.
 - Edit protected time and work hours under **Daily windows**. Fixed appointments remain visible even outside the selected projects. Drag draft blocks to another time or day. Resize from the bottom edge. Both operations pin the block and replan other tasks around it.
 - Select a block to enter a start time or duration directly. A pin can cross protected time or work-hour limits with a warning. Use **Unpin** to let the scheduler place it again. Fixed appointments can only be edited for draft reminders.
 - Choose a reminder at the start, 15 minutes early or at a custom time. Relative reminders follow the draft. Custom times stay fixed. The timetable keeps reminder changes in the draft until confirmation.

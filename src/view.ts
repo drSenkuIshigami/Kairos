@@ -1,5 +1,6 @@
 import type { PluginAPI as HostApi } from '@super-productivity/plugin-api';
 import { advise, type Advice } from './advisor';
+import { displayDate, parseDate, readPreferences, windowStart, type CalendarSystem } from './preferences';
 import { openReview } from './review';
 import { byId, defaultChoices, planInput, renderControls, type Choices } from './controls';
 import { localTime, pinnedInterval, reminderAt, toInstant, type Reminder } from './draft';
@@ -15,6 +16,8 @@ const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const status = byId('status');
 const warning = byId('warning');
 const days = byId<HTMLInputElement>('days');
+const system = byId<HTMLSelectElement>('system');
+const firstDay = byId<HTMLSelectElement>('first-day');
 const save = byId<HTMLButtonElement>('save');
 const start = byId<HTMLInputElement>('start');
 const editor = byId('editor');
@@ -33,6 +36,23 @@ let plan: Plan;
 let input: PlanInput;
 let selected: string | undefined;
 let generation = 0;
+
+function preferences() {
+  return { days: Number(days.value), calendar: system.value as CalendarSystem, firstDay: Number(firstDay.value) };
+}
+
+function setDate(field: HTMLInputElement, iso: string) {
+  const { calendar } = preferences();
+  const timed = field !== start;
+  field.type = calendar === 'persian' ? 'text' : timed ? 'datetime-local' : 'date';
+  field.placeholder = calendar === 'persian' ? (timed ? 'YYYY/MM/DD HH:mm' : 'YYYY/MM/DD') : '';
+  field.value = displayDate(iso, calendar);
+}
+
+function resetStart() {
+  const today = localTime(Date.now(), zone).slice(0, 10);
+  setDate(start, windowStart(today, preferences()));
+}
 
 const title = (id: string) => tasks.find(t => t.id === id)?.title || 'Untitled task';
 const reminderFor = (block: Block): Reminder =>
@@ -92,13 +112,13 @@ function showEditor(block: Block | undefined) {
   if (!block) return;
   const fixed = block.kind === 'anchor';
   byId('task-name').textContent = title(block.taskId) + (fixed ? ' · Fixed' : block.pinned ? ' · Pinned' : '');
-  when.value = localTime(block.start, zone);
+  setDate(when, localTime(block.start, zone));
   duration.value = String(Math.max(1, Math.round((block.end - block.start) / MINUTE)));
   when.disabled = duration.disabled = fixed;
   byId('unpin').hidden = !block.pinned;
   const choice = reminderFor(block);
   reminder.value = typeof choice === 'number' ? 'custom' : choice;
-  custom.value = localTime(typeof choice === 'number' ? choice : block.start, zone);
+  setDate(custom, localTime(typeof choice === 'number' ? choice : block.start, zone));
   byId('custom-label').hidden = reminder.value !== 'custom';
   const messages = plan.diagnostics.filter(d => d.taskId === block.taskId || d.otherTaskId === block.taskId);
   warning.textContent = messages.map(d => d.code.toLowerCase().replaceAll('_', ' ')).join(' · ');
@@ -128,11 +148,13 @@ function pin(block: Block, interval: Interval) {
 }
 
 function replan() {
+  const { calendar } = preferences();
   const review = byId<HTMLButtonElement>('review-button');
   review.disabled = true;
   const draftTasks = tasks.map(t => estimates.has(t.id) ? { ...t, timeEstimate: estimates.get(t.id)! } : t);
   try {
-    input = { ...planInput(draftTasks, history, choices, zone, Date.now()), pinned: pins };
+    const startDay = parseDate(start.value, calendar);
+    input = { ...planInput(draftTasks, history, choices, zone, Date.now(), startDay), pinned: pins };
     plan = schedule(input);
     for (const block of plan.blocks) {
       block.remindAt = reminderAt(block.start, reminderFor(block));
@@ -143,11 +165,11 @@ function replan() {
   }
   status.textContent = '';
   review.disabled = false;
-  byId('range').textContent = input.startDay + ' · ' + input.days + ' days · ' + zone;
+  byId('range').textContent = displayDate(input.startDay, calendar) + ' · ' + input.days + ' days · ' + zone;
   renderGrid(byId('calendar'), input, plan, {
     title, select, edit: pin, warn: message => { status.textContent = message; },
     reminder: block => block.remindAt ?? null,
-  }, selected);
+  }, calendar, selected);
   showEditor(plan.blocks.find(b => b.taskId === selected));
   const pending = byId('pending');
   pending.replaceChildren();
@@ -175,8 +197,11 @@ byId('edit').onsubmit = event => {
   const block = plan.blocks.find(b => b.taskId === selected);
   if (!block) return;
   try {
-    const time = block.kind === 'anchor' ? block.start : toInstant(when.value, zone);
-    const choice = reminder.value === 'custom' ? toInstant(custom.value, zone) : reminder.value as Reminder;
+    const { calendar } = preferences();
+    const time = block.kind === 'anchor' ? block.start : toInstant(parseDate(when.value, calendar, true), zone);
+    const choice = reminder.value === 'custom'
+      ? toInstant(parseDate(custom.value, calendar, true), zone)
+      : reminder.value as Reminder;
     const alarm = reminderAt(time, choice);
     if (alarm !== null && alarm > time) throw new Error('Choose a reminder at or before the start.');
     if (block.kind !== 'anchor' && (time !== block.start ||
@@ -195,15 +220,27 @@ byId('unpin').onclick = () => {
 };
 ask.onclick = () => void explain(true);
 byId('replan').onclick = replan;
-byId('review-button').onclick = () => openReview(plan, tasks, zone, PluginAPI, () => void load());
+byId('review-button').onclick = () => openReview(plan, tasks, zone, preferences().calendar, PluginAPI, () => void load());
 days.oninput = () => { byId('count').textContent = days.value; };
-days.onchange = start.onchange = byId('mode').onchange = replan;
+start.onchange = byId('mode').onchange = replan;
+function alignWindow() {
+  resetStart();
+  replan();
+}
+days.onchange = alignWindow;
+firstDay.onchange = () => {
+  if (Number(days.value) === 7) alignWindow();
+};
+system.onchange = () => {
+  setDate(start, input.startDay);
+  replan();
+};
 byId('settings').onsubmit = async event => {
   event.preventDefault();
   save.disabled = true;
   try {
-    await PluginAPI.persistDataSynced(JSON.stringify({ version: 1, days: Number(days.value) }));
-    status.textContent = 'Planning window saved.';
+    await PluginAPI.persistDataSynced(JSON.stringify({ version: 2, ...preferences() }));
+    status.textContent = 'Planning settings saved.';
   } catch {
     status.textContent = 'Could not save settings. Try again.';
   } finally {
@@ -221,11 +258,12 @@ async function load() {
       choices ? null : PluginAPI.loadSyncedData(), PluginAPI.getTasks(), PluginAPI.getAllProjects(),
       PluginAPI.getAllTags(), PluginAPI.getArchivedTasks().catch(() => []),
     ]);
-    if (raw != null) {
-      const settings = JSON.parse(raw);
-      if (settings.version !== 1 || !Number.isInteger(settings.days) ||
-          settings.days < 2 || settings.days > 7) throw new Error('Unsupported settings');
+    if (!choices) {
+      const settings = readPreferences(raw);
       days.value = String(settings.days);
+      system.value = settings.calendar;
+      firstDay.value = String(settings.firstDay);
+      resetStart();
     }
     byId('count').textContent = days.value;
     tasks = current;
@@ -246,6 +284,5 @@ async function load() {
   }
 }
 
-start.value = localTime(Date.now(), zone).slice(0, 10);
 byId('refresh').onclick = () => void load();
 void load();

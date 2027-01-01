@@ -1,4 +1,5 @@
 import { MINUTE, type Plan, type PlanningTask } from './scheduler/model';
+import { displayDate, type CalendarSystem } from './preferences';
 import { localTime } from './draft';
 
 export type Patch = Pick<Partial<PlanningTask>, 'dueDay' | 'dueWithTime' | 'timeEstimate' | 'remindAt'>;
@@ -43,12 +44,15 @@ export function preview(plan: Plan, tasks: readonly PlanningTask[], now: number)
   return changes;
 }
 
-export function describeChange({ before, patch }: Change, zone: string): string[] {
-  const date = (value: number | null | undefined) => value == null ? 'None' : localTime(value, zone).replace('T', ' ');
+export function describeChange({ before, patch }: Change, zone: string, system: CalendarSystem = 'gregory'): string[] {
+  const date = (value: number | null | undefined) => value == null
+    ? 'None'
+    : displayDate(localTime(value, zone), system).replace('T', ' ');
   const minutes = (ms: number) => (ms / MINUTE).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' min';
   const lines: string[] = [];
   if ('dueWithTime' in patch) {
-    const from = before.dueWithTime == null ? before.dueDay ?? 'Unscheduled' : date(before.dueWithTime);
+    const day = before.dueDay ? displayDate(before.dueDay, system) : 'Unscheduled';
+    const from = before.dueWithTime == null ? day : date(before.dueWithTime);
     lines.push('Schedule · ' + from + ' → ' + date(patch.dueWithTime));
   }
   if ('timeEstimate' in patch) {
